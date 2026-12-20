@@ -261,6 +261,11 @@ const ProductForm = ({ type, product, productId }: ProductFormProps) => {
 
                   <UploadButton
                     endpoint="imageUploader"
+                    appearance={{
+                      button:
+                        "bg-background text-foreground border border-input rounded-lg px-5 py-2.5 text-sm font-semibold shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors",
+                      allowedContent: "text-muted-foreground text-xs mt-2",
+                    }}
                     onClientUploadComplete={(res) => {
                       const uploadedImage = res[0]?.url;
 
@@ -303,7 +308,7 @@ const ProductForm = ({ type, product, productId }: ProductFormProps) => {
               <FieldLabel>Description</FieldLabel>
               <Textarea
                 placeholder="Enter product description"
-                className="resize-none"
+                className="min-h-32 resize-none overflow-x-hidden whitespace-pre-wrap [overflow-wrap:anywhere]"
                 {...field}
               />
               <FieldError />
