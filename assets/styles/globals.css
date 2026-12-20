@@ -42,7 +42,6 @@
    ========================================= */
 
 :root {
-
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.153 0.006 107.1);
 
@@ -101,7 +100,6 @@
    Dark Theme
    ========================================= */
 
-   
 .dark {
   --background: oklch(0.153 0.006 107.1);
   --foreground: oklch(0.988 0.003 106.5);
@@ -203,7 +201,6 @@
 }
 
 @theme inline {
-
   --font-heading: var(--font-sans);
 
   --font-sans: var(--font-sans);
@@ -283,4 +280,11 @@
   --radius-3xl: calc(var(--radius) * 2.2);
 
   --radius-4xl: calc(var(--radius) * 2.6);
+}
+.upload-field .text-foreground {
+  color: hsl(var(--foreground));
+}
+
+.upload-field button {
+  color: hsl(var(--foreground));
 }
