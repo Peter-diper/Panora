@@ -308,7 +308,7 @@ const ProductForm = ({ type, product, productId }: ProductFormProps) => {
               <FieldLabel>Description</FieldLabel>
               <Textarea
                 placeholder="Enter product description"
-                className="min-h-32 resize-none overflow-x-hidden whitespace-pre-wrap [overflow-wrap:anywhere]"
+                className="min-h-32 resize-none overflow-x-hidden whitespace-pre-wrap wrap-anywhere"
                 {...field}
               />
               <FieldError />
