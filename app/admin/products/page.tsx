@@ -33,58 +33,178 @@ const AdminProductsPage = async (props: {
   });
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="h2-bold">Products</h1>
+    <div className="space-y-7">
+      {/* Page Header */}
+      <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div className="space-y-1.5">
+          <p className="text-sm font-medium text-muted-foreground">
+            Store management
+          </p>
 
-        <Button variant="default">
-          <Link href="/admin/products/create">Create Product</Link>
+          <h1 className="text-3xl font-bold tracking-tight">Products</h1>
+
+          <p className="text-sm text-muted-foreground">
+            Manage your product catalog, pricing and inventory.
+          </p>
+        </div>
+
+        <Button className="h-10 rounded-lg px-5">
+          <Link href="/admin/products/create">
+            <span className="mr-2 text-lg leading-none">+</span>
+            Add Product
+          </Link>
         </Button>
       </div>
 
-      <div className="space-y-4">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>ID</TableHead>
-              <TableHead>NAME</TableHead>
-              <TableHead className="text-right">PRICE</TableHead>
-              <TableHead>CATEGORY</TableHead>
-              <TableHead>STOCK</TableHead>
-              <TableHead>RATING</TableHead>
-              <TableHead className="w-[120px]">ACTIONS</TableHead>
-            </TableRow>
-          </TableHeader>
+      {/* Product List */}
+      <section className="overflow-hidden rounded-xl border bg-card">
+        {/* Table Header */}
+        <div className="flex flex-col gap-1 border-b px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-semibold">Product Catalog</h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Products available in your store.
+            </p>
+          </div>
 
-          <TableBody>
-            {products.data.map((product) => (
-              <TableRow key={product.id}>
-                <TableCell>{formatId(product.id)}</TableCell>
-                <TableCell>{product.name}</TableCell>
-                <TableCell className="text-right">
-                  {formatCurrency(product.price)}
-                </TableCell>
-                <TableCell>{product.category}</TableCell>
-                <TableCell>{product.stock}</TableCell>
-                <TableCell>{product.rating}</TableCell>
+          <span className="text-xs text-muted-foreground">
+            Page {page} of {products.totalPages}
+          </span>
+        </div>
 
-                <TableCell>
-                  <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm">
-                      <Link href={`/admin/products/${product.id}`}>Edit</Link>
-                    </Button>
-                    <DeleteDialog id={product.id} action={deleteProduct} />
-                  </div>
-                </TableCell>
+        {/* Table */}
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
+              <TableRow className="border-b bg-muted/30 hover:bg-muted/30">
+                <TableHead className="h-11 pl-5 text-xs font-semibold uppercase tracking-wide">
+                  Product
+                </TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                  Category
+                </TableHead>
+                <TableHead className="text-right text-xs font-semibold uppercase tracking-wide">
+                  Price
+                </TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                  Inventory
+                </TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wide">
+                  Rating
+                </TableHead>
+                <TableHead className="pr-5 text-right text-xs font-semibold uppercase tracking-wide">
+                  Actions
+                </TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
 
+            <TableBody>
+              {products.data.length > 0 ? (
+                products.data.map((product) => (
+                  <TableRow
+                    key={product.id}
+                    className="transition-colors hover:bg-muted/30"
+                  >
+                    {/* Product */}
+                    <TableCell className="py-4 pl-5">
+                      <div className="flex flex-col gap-1">
+                        <span className="max-w-[240px] truncate font-medium">
+                          {product.name}
+                        </span>
+                        <span className="font-mono text-xs text-muted-foreground">
+                          ID: {formatId(product.id)}
+                        </span>
+                      </div>
+                    </TableCell>
+
+                    {/* Category */}
+                    <TableCell>
+                      <span className="inline-flex rounded-md bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                        {product.category}
+                      </span>
+                    </TableCell>
+
+                    {/* Price */}
+                    <TableCell className="text-right">
+                      <span className="font-semibold tabular-nums">
+                        {formatCurrency(product.price)}
+                      </span>
+                    </TableCell>
+
+                    {/* Inventory */}
+                    <TableCell>
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`size-2 rounded-full ${
+                            product.stock > 10
+                              ? "bg-emerald-500"
+                              : product.stock > 0
+                                ? "bg-amber-500"
+                                : "bg-red-500"
+                          }`}
+                        />
+                        <span className="text-sm text-muted-foreground">
+                          {product.stock > 0
+                            ? `${product.stock} units`
+                            : "Out of stock"}
+                        </span>
+                      </div>
+                    </TableCell>
+
+                    {/* Rating */}
+                    <TableCell>
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-amber-500">★</span>
+                        <span className="text-sm font-medium tabular-nums">
+                          {product.rating}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          / 5
+                        </span>
+                      </div>
+                    </TableCell>
+
+                    {/* Actions */}
+                    <TableCell className="pr-5">
+                      <div className="flex items-center justify-end gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="h-8 rounded-md px-3"
+                        >
+                          <Link href={`/admin/products/${product.id}`}>
+                            Edit
+                          </Link>
+                        </Button>
+
+                        <DeleteDialog id={product.id} action={deleteProduct} />
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={6} className="h-52 text-center">
+                    <div className="mx-auto max-w-sm space-y-2">
+                      <p className="font-semibold">No products found</p>
+                      <p className="text-sm text-muted-foreground">
+                        Try changing your search or category filter.
+                      </p>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </div>
+
+        {/* Pagination */}
         {products.totalPages > 1 && (
-          <Pagination page={page} totalPages={products.totalPages} />
+          <div className="flex justify-center border-t px-5 py-4">
+            <Pagination page={page} totalPages={products.totalPages} />
+          </div>
         )}
-      </div>
+      </section>
     </div>
   );
 };
