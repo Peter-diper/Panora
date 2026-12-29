@@ -5,6 +5,7 @@ import {
   useOptimistic,
   useRef,
   useState,
+  useEffect,
   type ReactNode,
 } from "react";
 import Image from "next/image";
@@ -44,9 +45,17 @@ export default function MobileNavigation({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const account = useRef<HTMLButtonElement>(null);
   const [selected, select] = useOptimistic(activeTab(pathname));
   const active = open ? links.length : selected;
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   if (pathname === "/sign-in" || pathname === "/sign-up") return null;
 
@@ -54,16 +63,22 @@ export default function MobileNavigation({
     <Sheet open={open} onOpenChange={setOpen}>
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-3 bottom-[calc(0.875rem+env(safe-area-inset-bottom))] z-40 mx-auto flex h-[68px] max-w-md items-center overflow-hidden rounded-full bg-[#fffaf2] pl-2 pr-4 text-[#504b45] shadow-[0_6px_18px_#0002,0_2px_3px_#0001] ring-1 ring-inset ring-black/10 dark:bg-[#292829] dark:text-[#dedbd8] dark:shadow-[0_6px_18px_#0003,0_2px_3px_#0002] dark:ring-white/10 md:hidden"
+        className={cn(
+          "fixed inset-x-3 bottom-[calc(0.875rem+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-md items-center overflow-hidden rounded-full bg-[#fffaf2] pl-2 pr-4 text-[#504b45] shadow-[0_6px_18px_#0002,0_2px_3px_#0001] ring-1 ring-inset ring-black/10 dark:bg-[#292829] dark:text-[#dedbd8] dark:shadow-[0_6px_18px_#0003,0_2px_3px_#0002] dark:ring-white/10 md:hidden motion-safe:transition-[height,transform] motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,0.61,0.36,1)]",
+          isScrolled ? "h-[52px] scale-[0.94]" : "h-[68px]",
+        )}
       >
         <span
           aria-hidden="true"
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-white shadow-sm dark:bg-white/5 dark:shadow-md"
+          className={cn(
+            "grid shrink-0 place-items-center rounded-full bg-white shadow-sm dark:bg-white/5 dark:shadow-md motion-safe:transition-[width,height] motion-safe:duration-300",
+            isScrolled ? "size-10" : "size-12",
+          )}
         >
           <Image
             src="/images/logo.png"
-            width={36}
-            height={36}
+            width={isScrolled ? 30 : 36}
+            height={isScrolled ? 30 : 36}
             alt=""
             className="dark:grayscale dark:sepia-50 dark:brightness-125"
           />
