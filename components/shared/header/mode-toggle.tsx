@@ -14,7 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Sun, Moon, Sparkle, SunMoon } from "lucide-react";
 
-export function MobileThemeToggle() {
+export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const [burst, setBurst] = useState<"sun" | "moon" | null>(null);
 
@@ -58,7 +58,7 @@ export function MobileThemeToggle() {
       type="button"
       variant="ghost"
       size="icon"
-      className="relative size-11 bg-muted text-foreground md:hidden"
+      className="relative size-11 bg-muted text-foreground"
       onClick={toggleTheme}
     >
       {burst && (
