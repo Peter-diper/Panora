@@ -8,7 +8,6 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
-import BrandMark from "./brand-mark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, Package, ShoppingCart, UserRound } from "lucide-react";
@@ -64,14 +63,13 @@ export default function MobileNavigation({
       <nav
         aria-label="Mobile navigation"
         className={cn(
-          "fixed inset-x-5 bottom-[calc(0.875rem+env(safe-area-inset-bottom))] z-40 mx-auto flex h-[68px] max-w-md origin-bottom items-center overflow-hidden rounded-full pl-2 pr-4 md:hidden",
+          "fixed inset-x-5 bottom-[calc(0.875rem+env(safe-area-inset-bottom))] z-40 mx-auto flex h-[68px] max-w-md origin-bottom items-center overflow-hidden rounded-full px-5 md:hidden",
           "bg-storefront text-storefront-ink shadow-[0_4px_14px_#0002] ring-1 ring-inset ring-black/10 dark:ring-white/10",
           "supports-backdrop-filter:bg-storefront/90 supports-backdrop-filter:backdrop-blur-md",
           "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out",
           isScrolled && "scale-[0.91]",
         )}
       >
-        <BrandMark />
         <div className="relative grid flex-1 grid-cols-4">
           <svg
             aria-hidden="true"
