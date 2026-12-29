@@ -36,6 +36,11 @@ const itemClass =
   "relative flex h-14 flex-col items-center justify-center gap-1 rounded-full text-[11px] font-medium leading-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-foreground active:scale-95";
 
 const activeColor = "text-[#75491e] dark:text-[#f7dfb9]";
+const iconClass = (active: boolean) =>
+  cn(
+    "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out",
+    active ? "scale-[1.15]" : "scale-90",
+  );
 
 export default function MobileNavigation({
   children,
@@ -103,6 +108,7 @@ export default function MobileNavigation({
               <Icon
                 aria-hidden="true"
                 size={20}
+                className={iconClass(active === index)}
                 strokeWidth={active === index ? 2.4 : 1.7}
               />
               {label}
@@ -115,6 +121,7 @@ export default function MobileNavigation({
             <UserRound
               aria-hidden="true"
               size={20}
+              className={iconClass(active === links.length)}
               strokeWidth={active === links.length ? 2.4 : 1.7}
             />
             Account
