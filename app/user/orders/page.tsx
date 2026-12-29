@@ -67,10 +67,12 @@ const OrdersPage = async (props: {
             ))}
           </TableBody>
         </Table>
-        {orders.totalPages > 1 && (
-          <Pagination totalPages={orders.totalPages} page={Number(page) || 1} />
-        )}
       </div>
+      {orders.totalPages > 1 && (
+        <div className="pt-4">
+          <Pagination totalPages={orders.totalPages} page={Number(page) || 1} />
+        </div>
+      )}
     </div>
   );
 };
