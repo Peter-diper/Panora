@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, type MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 
 import { useTheme } from "next-themes";
@@ -12,7 +12,7 @@ import {
   DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Sun, Moon, Sparkle, SunMoon } from "lucide-react";
+import { ChevronDown, Sun, Moon, Sparkle, SunMoon } from "lucide-react";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -94,37 +94,16 @@ export function ThemeToggle() {
   );
 }
 
-const ModeToggle = () => {
-  const [mounted, setMounted] = useState(false);
+export function AppearanceMenu() {
   const { theme, setTheme } = useTheme();
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return null;
-  }
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            className={"focus-visible:rong-0 focus-visible:ring-offset-0"}
-            variant={"ghost"}
-          >
-            {theme === "system" ? (
-              <SunMoon />
-            ) : theme === "dark" ? (
-              <Moon />
-            ) : (
-              <Sun />
-            )}
-          </Button>
-        }
-      ></DropdownMenuTrigger>
+      <DropdownMenuTrigger className="flex w-full items-center gap-3 px-5 py-4 hover:bg-muted sm:px-7">
+        <SunMoon aria-hidden="true" size={19} />
+        Appearance
+        <ChevronDown aria-hidden="true" className="ml-auto size-4 text-muted-foreground" />
+      </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuLabel>Appearance</DropdownMenuLabel>
@@ -134,22 +113,20 @@ const ModeToggle = () => {
           checked={theme === "system"}
         >
           System
-        </DropdownMenuCheckboxItem>{" "}
+        </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
           onClick={() => setTheme("dark")}
           checked={theme === "dark"}
         >
-          dark
-        </DropdownMenuCheckboxItem>{" "}
+          Dark
+        </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem
           onClick={() => setTheme("light")}
           checked={theme === "light"}
         >
-          light
+          Light
         </DropdownMenuCheckboxItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
-};
-
-export default ModeToggle;
+}

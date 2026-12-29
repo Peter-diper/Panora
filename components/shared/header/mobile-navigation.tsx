@@ -1,23 +1,16 @@
 "use client";
 
-import {
-  startTransition,
-  useOptimistic,
-  useRef,
-  useState,
-  useEffect,
-  type ReactNode,
-} from "react";
+import { startTransition, useOptimistic, useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, Package, ShoppingCart, UserRound } from "lucide-react";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 
 const links = [
   { label: "Home", href: "/", icon: House },
   { label: "Cart", href: "/cart", icon: ShoppingCart },
   { label: "Orders", href: "/user/orders", icon: Package },
+  { label: "Account", href: "/user", icon: UserRound },
 ];
 
 function activeTab(pathname: string) {
@@ -42,17 +35,10 @@ const iconClass = (active: boolean) =>
     active ? "scale-[1.15]" : "scale-90",
   );
 
-export default function MobileNavigation({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function MobileNavigation() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const account = useRef<HTMLButtonElement>(null);
-  const [selected, select] = useOptimistic(activeTab(pathname));
-  const active = open ? links.length : selected;
+  const [active, select] = useOptimistic(activeTab(pathname));
 
   useEffect(() => {
     const dashboard = document.querySelector(".dashboard-layout");
@@ -70,70 +56,50 @@ export default function MobileNavigation({
   if (pathname === "/sign-in" || pathname === "/sign-up") return null;
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
-      <nav
-        aria-label="Mobile navigation"
-        className={cn(
-          "fixed inset-x-5 bottom-[calc(0.875rem+env(safe-area-inset-bottom))] z-40 mx-auto flex h-[68px] max-w-md origin-bottom items-center overflow-hidden rounded-full px-5 md:hidden",
-          "bg-storefront text-storefront-ink shadow-[0_4px_14px_#0002] ring-1 ring-inset ring-black/10 dark:ring-white/10",
-          "supports-backdrop-filter:bg-storefront/90 supports-backdrop-filter:backdrop-blur-md",
-          "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out",
-          isScrolled && "scale-[0.91]",
-        )}
-      >
-        <div className="relative grid flex-1 grid-cols-4">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 80 58"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute top-0 h-[58px] w-1/4 overflow-visible text-[#a06e3a] dark:text-[#f7dfb9] motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-[cubic-bezier(0.22,0.61,0.36,1)]"
-            style={{ transform: `translateX(${active * 100}%)` }}
+    <nav
+      aria-label="Mobile navigation"
+      className={cn(
+        "fixed inset-x-5 bottom-[calc(0.875rem+env(safe-area-inset-bottom))] z-40 mx-auto flex h-[68px] max-w-md origin-bottom items-center overflow-hidden rounded-full px-5 md:hidden",
+        "bg-storefront text-storefront-ink shadow-[0_4px_14px_#0002] ring-1 ring-inset ring-black/10 dark:ring-white/10",
+        "supports-backdrop-filter:bg-storefront/90 supports-backdrop-filter:backdrop-blur-md",
+        "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out",
+        isScrolled && "scale-[0.91]",
+      )}
+    >
+      <div className="relative grid flex-1 grid-cols-4">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 80 58"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute top-0 h-[58px] w-1/4 overflow-visible text-[#a06e3a] dark:text-[#f7dfb9] motion-safe:transition-transform motion-safe:duration-400 motion-safe:ease-[cubic-bezier(0.22,0.61,0.36,1)]"
+          style={{ transform: `translateX(${active * 100}%)` }}
+        >
+          <path
+            d="M-400 57 H-13 C 21 57 -4 1 40 1 S 59 57 93 57 H480"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+        {links.map(({ label, href, icon: Icon }, index) => (
+          <Link
+            key={href}
+            href={href}
+            onNavigate={() => startTransition(() => select(index))}
+            aria-current={pathname === href ? "page" : undefined}
+            className={cn(itemClass, active === index && activeColor)}
           >
-            <path
-              d="M-400 57 H-13 C 21 57 -4 1 40 1 S 59 57 93 57 H480"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-          {links.map(({ label, href, icon: Icon }, index) => (
-            <Link
-              key={href}
-              href={href}
-              onNavigate={() => startTransition(() => select(index))}
-              aria-current={pathname === href ? "page" : undefined}
-              className={cn(itemClass, active === index && activeColor)}
-            >
-              <Icon
-                aria-hidden="true"
-                size={20}
-                className={iconClass(active === index)}
-                strokeWidth={active === index ? 2.4 : 1.7}
-              />
-              {label}
-            </Link>
-          ))}
-          <SheetTrigger
-            ref={account}
-            className={cn(itemClass, active === links.length && activeColor)}
-          >
-            <UserRound
+            <Icon
               aria-hidden="true"
               size={20}
-              className={iconClass(active === links.length)}
-              strokeWidth={active === links.length ? 2.4 : 1.7}
+              className={iconClass(active === index)}
+              strokeWidth={active === index ? 2.4 : 1.7}
             />
-            Account
-          </SheetTrigger>
-        </div>
-      </nav>
-      <SheetContent
-        finalFocus={account}
-        className="items-start justify-between gap-3 overflow-y-auto p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
-      >
-        {children}
-      </SheetContent>
-    </Sheet>
+            {label}
+          </Link>
+        ))}
+      </div>
+    </nav>
   );
 }
