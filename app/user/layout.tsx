@@ -1,7 +1,7 @@
 import "@/assets/styles/globals.css";
 import { APP_NAME } from "../../lib/const";
 import MainNav from "./main-nav";
-import Image from "next/image";
+import BrandMark from "@/components/shared/header/brand-mark";
 import Menu from "../../components/shared/header/menu";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -15,14 +15,8 @@ export default function UserLayout({ children }: LayoutProps<"/">) {
       <div className="flex-col max-md:pb-[calc(6rem+env(safe-area-inset-bottom))]">
         <div className="border-b container mx-auto">
           <div className="flex items-center h-16 px-4">
-            <Link href={"/"}>
-              <Image
-                loading="eager"
-                src={"/images/logo.png"}
-                height={55}
-                width={55}
-                alt="app_name"
-              />
+            <Link href="/" aria-label={APP_NAME}>
+              <BrandMark />
             </Link>
             <MainNav className="mx-6 " />
             {/* main nav */}

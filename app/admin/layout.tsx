@@ -1,5 +1,5 @@
 import { APP_NAME } from "../../lib/const";
-import Image from "next/image";
+import BrandMark from "@/components/shared/header/brand-mark";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import Menu from "@/components/shared/header/menu";
@@ -11,14 +11,8 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
       <div className="flex flex-col max-md:pb-[calc(6rem+env(safe-area-inset-bottom))]">
         <div className="border-b container mx-auto">
           <div className="flex items-center px-4 max-md:flex-wrap md:h-16">
-            <Link href="/" className="w-22">
-              <Image
-                src="/images/logo.png"
-                width={55}
-                height={55}
-                alt={`${APP_NAME} logo`}
-                loading="eager"
-              />
+            <Link href="/" aria-label={APP_NAME} className="w-22 max-md:my-2">
+              <BrandMark />
             </Link>
             <MainNav className="max-md:order-last max-md:w-full max-md:justify-between max-md:py-3 md:mx-6" />
             <div className="ml-auto flex items-center space-x-4">

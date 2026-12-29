@@ -8,7 +8,7 @@ import {
   useEffect,
   type ReactNode,
 } from "react";
-import Image from "next/image";
+import BrandMark from "./brand-mark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, Package, ShoppingCart, UserRound } from "lucide-react";
@@ -71,18 +71,7 @@ export default function MobileNavigation({
           isScrolled && "scale-[0.91]",
         )}
       >
-        <span
-          aria-hidden="true"
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-white shadow-sm dark:bg-white/5 dark:shadow-md"
-        >
-          <Image
-            src="/images/logo.png"
-            width={36}
-            height={36}
-            alt=""
-            className="dark:grayscale dark:sepia-50 dark:brightness-125"
-          />
-        </span>
+        <BrandMark />
         <div className="relative grid flex-1 grid-cols-4">
           <svg
             aria-hidden="true"
