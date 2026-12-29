@@ -7,6 +7,7 @@ import { Button } from "../../../components/ui/button";
 import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import { LogIn } from "lucide-react";
 
 import { signInWithCredentials } from "@/lib/actions/user.actions";
 import { useSearchParams } from "next/navigation";
@@ -18,10 +19,10 @@ const SignInButton = () => {
     <Button
       type="submit"
       disabled={pending}
-      className={"w-full"}
-      variant={"default"}
+      className="h-12 w-full gap-2 bg-emerald-700 font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-400 dark:text-emerald-950 dark:hover:bg-emerald-300"
     >
-      {pending ? "Singing in ..." : "Sign In"}
+      <LogIn aria-hidden="true" />
+      {pending ? "Signing in…" : "Sign In"}
     </Button>
   );
 };
