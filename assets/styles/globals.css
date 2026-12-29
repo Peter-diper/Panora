@@ -13,6 +13,20 @@
   @apply max-w-7xl w-full p-5 md:px-10 lg:mx-auto;
 }
 
+@media (width < 48rem) {
+  .dashboard-layout {
+    --nav-space: calc(6rem + env(safe-area-inset-bottom));
+    padding-bottom: var(--nav-space);
+  }
+
+  /* Keep the scrollable list and its pager above the floating navigation. */
+  .dashboard-layout:has([data-slot="pagination"]) {
+    max-height: calc(100dvh - var(--nav-space));
+    overflow-y: auto;
+    padding-bottom: 0;
+  }
+}
+
 @utility flex-start {
   @apply flex justify-start items-center;
 }

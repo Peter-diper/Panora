@@ -50,11 +50,17 @@ export default function MobileNavigation({
   const active = open ? links.length : selected;
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    const dashboard = document.querySelector(".dashboard-layout");
+    const handleScroll = () =>
+      setIsScrolled(window.scrollY > 24 || (dashboard?.scrollTop ?? 0) > 24);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    dashboard?.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      dashboard?.removeEventListener("scroll", handleScroll);
+    };
+  }, [pathname]);
 
   if (pathname === "/sign-in" || pathname === "/sign-up") return null;
 

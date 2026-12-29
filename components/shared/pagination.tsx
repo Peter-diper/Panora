@@ -30,7 +30,11 @@ const Pagination = ({ page, totalPages, urlParamName }: PaginationProps) => {
   };
 
   return (
-    <nav aria-label="Pagination" className="flex items-center justify-center gap-3">
+    <nav
+      data-slot="pagination"
+      aria-label="Pagination"
+      className="flex items-center justify-center gap-3"
+    >
       <Button
         size="icon"
         variant="outline"

@@ -8,7 +8,7 @@ import { MainNav } from "./admin-nav";
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
-      <div className="flex flex-col max-md:pb-[calc(6rem+env(safe-area-inset-bottom))]">
+      <div className="dashboard-layout flex flex-col">
         <div className="border-b container mx-auto">
           <div className="flex items-center px-4 max-md:flex-wrap md:h-16">
             <Link href="/" aria-label={APP_NAME} className="w-22 max-md:my-2">
