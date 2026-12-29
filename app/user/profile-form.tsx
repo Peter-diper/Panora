@@ -2,15 +2,13 @@
 import { useSession } from "next-auth/react";
 import { Controller, useForm } from "react-hook-form";
 import z from "zod";
-import { updateProfileSchema } from "../../../lib/validators";
+import { updateProfileSchema } from "@/lib/validators";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Field, FieldError, FieldSet } from "../../../components/ui/field";
-import { RadioGroup } from "../../../components/ui/radio-group";
-import { Button } from "../../../components/ui/button";
-import { useTransition } from "react";
-import { Input } from "../../../components/ui/input";
-import { updateProfile } from "../../../lib/actions/user.actions";
-import { toast } from "../../../components/ui/toast";
+import { Field, FieldError, FieldSet } from "@/components/ui/field";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { updateProfile } from "@/lib/actions/user.actions";
+import { toast } from "@/components/ui/toast";
 
 const ProfileForm = () => {
   const { data: session, update } = useSession();
@@ -33,8 +31,6 @@ const ProfileForm = () => {
       ...session,
       user: { ...session?.user, name: values.name },
     };
-
-    console.log(newSession);
 
     await update(newSession);
 

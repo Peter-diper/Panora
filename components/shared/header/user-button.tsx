@@ -13,7 +13,7 @@ import {
 import { UserIcon } from "lucide-react";
 
 const LINKS = [
-  { title: "User Profile", href: "/user/profile" },
+  { title: "Account", href: "/user" },
   { title: "Order History", href: "/user/orders" },
 ];
 

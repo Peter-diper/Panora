@@ -21,7 +21,7 @@ const links = [
 ];
 
 function activeTab(pathname: string) {
-  if (pathname.startsWith("/admin/") || pathname === "/user/profile") return 3;
+  if (pathname.startsWith("/admin/") || pathname === "/user") return 3;
   if (pathname === "/user/orders" || pathname.startsWith("/order/")) return 2;
   if (
     ["/cart", "/shipping-address", "/payment-method", "/place-order"].includes(

@@ -6,7 +6,7 @@ import { Dot } from "lucide-react";
 import { useSession } from "next-auth/react";
 
 const LINKS = [
-  { title: "User Profile", href: "/user/profile" },
+  { title: "Account", href: "/user" },
   { title: "Order History", href: "/user/orders" },
 ];
 

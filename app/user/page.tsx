@@ -1,23 +1,24 @@
 import { Metadata } from "next";
-import { auth } from "../../../auth";
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
 import { SessionProvider } from "next-auth/react";
 import ProfileForm from "./profile-form";
 
 export const metadata: Metadata = {
-  title: "Customer Profile",
+  title: "My account",
 };
 
-const ProfilePage = async () => {
+const AccountPage = async () => {
   const session = await auth();
+  if (!session?.user?.id) redirect("/sign-in?callbackUrl=/user");
+
   return (
     <SessionProvider session={session}>
       <div className="max-w-md mx-auto space-y-4">
-        <h2 className="h2-bold">
-          <ProfileForm />
-        </h2>
+        <ProfileForm />
       </div>
     </SessionProvider>
   );
 };
 
-export default ProfilePage;
+export default AccountPage;
