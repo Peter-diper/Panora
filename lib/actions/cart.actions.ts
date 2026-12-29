@@ -71,7 +71,7 @@ export async function addItemToCart(data: CartItem) {
       // revalidate product page
       revalidatePath(`/product/${product.slug}`);
 
-      return { success: true, message: `${product.name} added to cart` };
+      return { success: true, quantity: item.qty, message: `${product.name} added to cart` };
     } else {
       const existItem = (cart.items as CartItem[]).find(
         (x) => x.productId === item.productId,
@@ -107,6 +107,7 @@ export async function addItemToCart(data: CartItem) {
       revalidatePath(`/product/${product.slug}`);
       return {
         success: true,
+        quantity: existItem?.qty ?? item.qty,
         message: `${product.name} ${existItem ? " updated in " : " added to cart"}`,
       };
     }
@@ -197,6 +198,7 @@ export async function removeItemFromCart(productId: string) {
 
     return {
       success: true,
+      quantity: Math.max(0, existItem.qty - 1),
       message: `${product.name} removed from the cart`,
     };
   } catch (error) {
