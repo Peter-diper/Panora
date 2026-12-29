@@ -4,6 +4,7 @@ import "@/assets/styles/globals.css";
 import { APP_DESCRIPTION, APP_NAME, SERVER_URL } from "../lib/const";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "../components/ui/toast";
+import { MobileMenu } from "@/components/shared/header/menu";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           {children}
+          <MobileMenu />
           <Toaster />
         </ThemeProvider>
       </body>

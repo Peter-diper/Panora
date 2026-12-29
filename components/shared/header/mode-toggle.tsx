@@ -6,13 +6,31 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Sun, Moon, SunMoon } from "lucide-react";
+
+export function MobileThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
+
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      className="size-11 bg-muted text-foreground md:hidden"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+    >
+      <Moon aria-hidden="true" className="size-5 dark:hidden" />
+      <Sun aria-hidden="true" className="hidden size-5 dark:block" />
+      <span className="sr-only dark:hidden">Switch to dark mode</span>
+      <span className="sr-only hidden dark:block">Switch to light mode</span>
+    </Button>
+  );
+}
 
 const ModeToggle = () => {
   const [mounted, setMounted] = useState(false);

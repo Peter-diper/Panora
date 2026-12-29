@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function UserLayout({ children }: LayoutProps<"/">) {
   return (
     <>
-      <div className="flex-col">
+      <div className="flex-col max-md:pb-[calc(6rem+env(safe-area-inset-bottom))]">
         <div className="border-b container mx-auto">
           <div className="flex items-center h-16 px-4">
             <Link href={"/"}>

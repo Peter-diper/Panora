@@ -8,9 +8,9 @@ import { MainNav } from "./admin-nav";
 const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <>
-      <div className="flex flex-col">
+      <div className="flex flex-col max-md:pb-[calc(6rem+env(safe-area-inset-bottom))]">
         <div className="border-b container mx-auto">
-          <div className="flex h-16 items-center px-4">
+          <div className="flex items-center px-4 max-md:flex-wrap md:h-16">
             <Link href="/" className="w-22">
               <Image
                 src="/images/logo.png"
@@ -20,7 +20,7 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
                 loading="eager"
               />
             </Link>
-            <MainNav className="mx-6" />
+            <MainNav className="max-md:order-last max-md:w-full max-md:justify-between max-md:py-3 md:mx-6" />
             <div className="ml-auto flex items-center space-x-4">
               <div>
                 <Input

@@ -1,16 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "../../../lib/utils";
-import { Button } from "../../ui/button";
-import {
-  CornerDownLeft,
-  Dot,
-  ListOrderedIcon,
-  PackageSearch,
-  SquareChartGantt,
-  SquareChevronLeft,
-} from "lucide-react";
+import { SheetClose } from "@/components/ui/sheet";
+import { Dot } from "lucide-react";
 import { useSession } from "next-auth/react";
 
 const LINKS = [
@@ -20,35 +12,25 @@ const LINKS = [
 
 const MobileUserLinksButton = () => {
   const pathname = usePathname();
-  const { data, update } = useSession();
-
-  console.log(data?.user.role);
+  const { data } = useSession();
+  const links =
+    data?.user?.role === "admin"
+      ? [...LINKS, { title: "Admin", href: "/admin/overview" }]
+      : LINKS;
 
   return (
     <div className="w-full flex mt-6 flex-col gap-2">
-      {LINKS.map((item) => (
-        <Button key={item.href} className={"w-full p-6"}>
-          <Link
-            className="w-full h-full py-6 items-center flex rounded-md justify-between"
-            href={item.href}
-          >
-            {item.title}
-            {pathname === item.href && <Dot className="scale-200" />}
-          </Link>
-        </Button>
+      {links.map((item) => (
+        <SheetClose
+          key={item.href}
+          nativeButton={false}
+          render={<Link href={item.href} />}
+          className="flex h-12 items-center justify-between rounded-full bg-primary px-6 font-medium text-primary-foreground"
+        >
+          {item.title}
+          {pathname === item.href && <Dot className="scale-200" />}
+        </SheetClose>
       ))}
-
-      {data && data?.user?.role === "admin" && (
-        <Button className={"w-full p-6"}>
-          <Link
-            className="w-full h-full py-6 items-center flex rounded-md justify-between"
-            href={"/admin/overview"}
-          >
-            {pathname === "/admin/overview" && <Dot className="scale-200" />}
-            Admin
-          </Link>
-        </Button>
-      )}
     </div>
   );
 };
