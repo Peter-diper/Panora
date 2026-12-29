@@ -1,5 +1,6 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 
 import { useTheme } from "next-themes";
 import {
@@ -15,25 +16,32 @@ import { Sun, Moon, SunMoon } from "lucide-react";
 
 export function MobileThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [isAnimating, setIsAnimating] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
-
-  const toggleTheme = () => {
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
     const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
-    setIsAnimating(true);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setIsAnimating(false), 600);
-    const startViewTransition = (
-      document as Document & {
-        startViewTransition?: (callback: () => void) => void;
-      }
-    ).startViewTransition;
-
-    if (startViewTransition) {
-      startViewTransition(() => setTheme(nextTheme));
-    } else {
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       setTheme(nextTheme);
+      return;
     }
+
+    const root = document.documentElement;
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect();
+    root.style.setProperty(
+      "--theme-center",
+      `${left + width / 2}px ${top + height / 2}px`,
+    );
+    root.dataset.themeReveal = nextTheme;
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setTheme(nextTheme));
+    });
+    transition.finished.finally(() => {
+      if (root.dataset.themeReveal !== nextTheme) return;
+      delete root.dataset.themeReveal;
+      root.style.removeProperty("--theme-center");
+    });
   };
 
   return (
@@ -43,19 +51,9 @@ export function MobileThemeToggle() {
       size="icon"
       className="relative size-11 bg-muted text-foreground md:hidden"
       onClick={toggleTheme}
-      data-animating={isAnimating}
     >
-      <span
-        aria-hidden="true"
-        className="relative grid size-6 place-items-center"
-      >
-        <Moon className="size-5 transition-transform duration-300 dark:rotate-90 dark:scale-0" />
-        <Sun className="absolute size-5 scale-0 transition-transform duration-300 dark:rotate-90 dark:scale-100" />
-        <span
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 dark:opacity-100"
-          data-theme-rays
-        />
-      </span>
+      <Moon aria-hidden="true" className="size-5 dark:hidden" />
+      <Sun aria-hidden="true" className="hidden size-5 dark:block" />
       <span className="sr-only dark:hidden">Switch to dark mode</span>
       <span className="sr-only hidden dark:block">Switch to light mode</span>
     </Button>
