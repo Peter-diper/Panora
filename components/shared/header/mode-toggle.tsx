@@ -12,17 +12,26 @@ import {
   DropdownMenuCheckboxItem,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Sun, Moon, SunMoon } from "lucide-react";
+import { Sun, Moon, Sparkle, SunMoon } from "lucide-react";
 
 export function MobileThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const [burst, setBurst] = useState<"sun" | "moon" | null>(null);
+
   const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
     const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
-    if (
-      !document.startViewTransition ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setBurst(null);
       setTheme(nextTheme);
+      return;
+    }
+
+    const applyTheme = () => {
+      setBurst(nextTheme === "dark" ? "moon" : "sun");
+      setTheme(nextTheme);
+    };
+    if (!document.startViewTransition) {
+      applyTheme();
       return;
     }
 
@@ -35,7 +44,7 @@ export function MobileThemeToggle() {
     );
     root.dataset.themeReveal = nextTheme;
     const transition = document.startViewTransition(() => {
-      flushSync(() => setTheme(nextTheme));
+      flushSync(applyTheme);
     });
     transition.finished.finally(() => {
       if (root.dataset.themeReveal !== nextTheme) return;
@@ -52,8 +61,33 @@ export function MobileThemeToggle() {
       className="relative size-11 bg-muted text-foreground md:hidden"
       onClick={toggleTheme}
     >
-      <Moon aria-hidden="true" className="size-5 dark:hidden" />
-      <Sun aria-hidden="true" className="hidden size-5 dark:block" />
+      {burst && (
+        <span
+          key={burst}
+          aria-hidden="true"
+          className="theme-burst absolute grid size-9 place-items-center motion-reduce:hidden"
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget) setBurst(null);
+          }}
+        >
+          {burst === "moon" ? (
+            <>
+              <Moon className="size-5" />
+              <span className="theme-stars absolute inset-0">
+                <Sparkle className="absolute top-0 right-1 size-2 fill-current" />
+                <Sparkle className="absolute top-2 left-0 size-1.5 fill-current" />
+                <Sparkle className="absolute bottom-1 right-0 size-1.5 fill-current" />
+              </span>
+            </>
+          ) : (
+            <Sun className="size-5 overflow-visible" />
+          )}
+        </span>
+      )}
+      <span key={`icon-${burst}`} aria-hidden="true" className="theme-icon">
+        <Moon className="size-5 dark:hidden" />
+        <Sun className="hidden size-5 dark:block" />
+      </span>
       <span className="sr-only dark:hidden">Switch to dark mode</span>
       <span className="sr-only hidden dark:block">Switch to light mode</span>
     </Button>
