@@ -65,8 +65,8 @@ export default function MobileNavigation({
         aria-label="Mobile navigation"
         className={cn(
           "fixed inset-x-5 bottom-[calc(0.875rem+env(safe-area-inset-bottom))] z-40 mx-auto flex h-[68px] max-w-md origin-bottom items-center overflow-hidden rounded-full pl-2 pr-4 md:hidden",
-          "bg-[#fffaf2] text-[#504b45] shadow-[0_4px_14px_#0002] ring-1 ring-inset ring-black/10 dark:bg-[#292829] dark:text-[#dedbd8] dark:ring-white/10",
-          "supports-backdrop-filter:bg-[#fffaf2]/90 supports-backdrop-filter:backdrop-blur-md dark:supports-backdrop-filter:bg-[#292829]/90",
+          "bg-storefront text-storefront-ink shadow-[0_4px_14px_#0002] ring-1 ring-inset ring-black/10 dark:ring-white/10",
+          "supports-backdrop-filter:bg-storefront/90 supports-backdrop-filter:backdrop-blur-md",
           "motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out",
           isScrolled && "scale-[0.91]",
         )}

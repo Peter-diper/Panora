@@ -6,8 +6,8 @@ import ProductPrice from "./product-price";
 
 const ProductCard = ({ product, compact = false }: { product: Product; compact?: boolean }) => {
   return (
-    <Card className="w-full p-0 md:max-w-sm ">
-      <CardHeader className="p-0 grid justify-center items-center">
+    <Card className="w-full gap-0 bg-storefront p-0 text-storefront-ink md:max-w-sm">
+      <CardHeader className="grid items-center justify-center bg-white p-0">
         <Link href={`/product/${product.slug}`}>
           <div className="overflow-hidden">
             <Image

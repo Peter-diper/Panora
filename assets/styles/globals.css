@@ -42,6 +42,9 @@
    ========================================= */
 
 :root {
+  --storefront-surface: #fffaf2;
+  --storefront-ink: #504b45;
+
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.153 0.006 107.1);
 
@@ -101,6 +104,9 @@
    ========================================= */
 
 .dark {
+  --storefront-surface: #292829;
+  --storefront-ink: #dedbd8;
+
   --background: oklch(0.153 0.006 107.1);
   --foreground: oklch(0.988 0.003 106.5);
 
@@ -258,6 +264,9 @@
 }
 
 @theme inline {
+  --color-storefront: var(--storefront-surface);
+  --color-storefront-ink: var(--storefront-ink);
+
   --font-heading: var(--font-sans);
 
   --font-sans: var(--font-sans);
