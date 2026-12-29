@@ -200,6 +200,11 @@
   }
 }
 
+@keyframes panora-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.5rem)); }
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
 

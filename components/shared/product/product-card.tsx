@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import ProductPrice from "./product-price";
 
-const ProductCard = ({ product }: { product: Product }) => {
+const ProductCard = ({ product, compact = false }: { product: Product; compact?: boolean }) => {
   return (
     <Card className="w-full p-0 md:max-w-sm ">
       <CardHeader className="p-0 grid justify-center items-center">
@@ -13,18 +13,18 @@ const ProductCard = ({ product }: { product: Product }) => {
             <Image
               src={product.images[0]}
               alt={product.name}
-              height={300}  
-              width={300}
+              height={compact ? 120 : 300}
+              width={compact ? 160 : 300}
               priority
-              className="md:hover:scale-105 object-cover transition-all duration-150"
+              className={`object-cover transition-all duration-150 md:hover:scale-105 ${compact ? "aspect-[4/3]" : ""}`}
             />
           </div>
         </Link>
       </CardHeader>
-      <CardContent className="p-4 grid gap-4">
-        <div className="text-xs">{product.brand}</div>
+      <CardContent className={compact ? "grid gap-1.5 p-2" : "grid gap-4 p-4"}>
+        <div className={compact ? "truncate text-[10px]" : "text-xs"}>{product.brand}</div>
         <Link href={`/product/${product.slug}`}>
-          <h2 className="text-sm font-bold">{product.name}</h2>
+          <h2 className={compact ? "line-clamp-2 text-xs font-bold" : "text-sm font-bold"}>{product.name}</h2>
         </Link>
 
         <div className="flex-between gap-4">
