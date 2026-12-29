@@ -1,4 +1,4 @@
-import z, { currencyCode } from "zod";
+import z from "zod";
 import { formatNumberWithDecimal } from "./utils";
 import { PAYMENT_METHODS } from "./const";
 
@@ -120,8 +120,7 @@ export const paymentResultSchema = z.object({
 // schema for updating user profile
 
 export const updateProfileSchema = z.object({
-  name: z.string().min(3, "name must be at least 3"),
-  email: z.string().min(3, "email must be at least 3"),
+  name: z.string().trim().min(3, "Name must be at least 3 characters"),
 });
 
 // Schema for updating a product

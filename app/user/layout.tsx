@@ -18,8 +18,7 @@ export default function UserLayout({ children }: LayoutProps<"/">) {
             <Link href="/" aria-label={APP_NAME}>
               <BrandMark />
             </Link>
-            <MainNav className="mx-6 " />
-            {/* main nav */}
+            <MainNav className="mx-6 max-md:hidden" />
 
             <div className="ml-auto items-center flex space-x-4">
               {" "}
@@ -28,8 +27,7 @@ export default function UserLayout({ children }: LayoutProps<"/">) {
           </div>
         </div>
 
-        <div className="flex-1 space-y-4 p-8 pt-6 container mx-auto">
-          {" "}
+        <div className="flex-1 space-y-4 px-4 pb-8 pt-6 container mx-auto sm:px-8">
           {children}
         </div>
       </div>

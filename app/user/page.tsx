@@ -14,7 +14,7 @@ const AccountPage = async () => {
 
   return (
     <SessionProvider session={session}>
-      <div className="max-w-md mx-auto space-y-4">
+      <div className="mx-auto max-w-xl space-y-5 sm:py-6">
         <ProfileForm />
       </div>
     </SessionProvider>

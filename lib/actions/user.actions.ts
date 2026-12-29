@@ -4,6 +4,7 @@ import {
   shippingAddressSchema,
   signInFormSchena,
   signUpFormSchena,
+  updateProfileSchema,
 } from "../validators";
 import { auth, signIn, signOut } from "@/auth";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
@@ -11,9 +12,8 @@ import { hashSync } from "bcrypt-ts-edge";
 import { prisma } from "@/db/prisma";
 import { formatError } from "../utils";
 import { ShippingAddress } from "../../types";
-import z, { success } from "zod";
+import z from "zod";
 import { paymentMethodSchema } from "../validators";
-import { id } from "zod/v4/locales";
 
 // Sign in the user with credentials
 
@@ -141,22 +141,21 @@ export async function updateUserPaymentMethod(
 
 // Update user profile
 
-export async function updateProfile(user: { name: string; email: string }) {
+export async function updateProfile(user: z.infer<typeof updateProfileSchema>) {
   try {
     const session = await auth();
-    const currentUser = await prisma.user.findFirst({
-      where: { id: session?.user?.id },
-    });
+    if (!session?.user?.id) {
+      return { success: false, message: "Please sign in again." };
+    }
 
-    if (!currentUser) throw new Error("User not found");
-
+    const { name } = updateProfileSchema.parse(user);
     await prisma.user.update({
-      where: { id: currentUser.id },
-      data: { name: user.name },
+      where: { id: session.user.id },
+      data: { name },
     });
 
-    return { success: true, messsage: "User updated successfully" };
+    return { success: true, message: "Name updated" };
   } catch (error) {
-    return { success: false, messsage: formatError(error) };
+    return { success: false, message: formatError(error) };
   }
 }
